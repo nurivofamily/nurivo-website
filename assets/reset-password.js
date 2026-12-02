@@ -38,7 +38,7 @@
     var msg = $('message');
     msg.textContent = '';
 
-    if (pw.length < 8) { msg.textContent = 'Please use at least 8 characters.'; return; }
+    if (pw.length < 10) { msg.textContent = 'Please use at least 10 characters. A short phrase of three or four words works well.'; return; }
     if (pw !== confirm) { msg.textContent = 'The two passwords do not match.'; return; }
 
     var button = $('save');
