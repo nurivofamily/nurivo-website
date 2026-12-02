@@ -50,7 +50,16 @@
     if (result.error) {
       button.disabled = false;
       button.textContent = 'Save new password';
-      msg.textContent = 'Your password could not be changed. The link may have expired: please ask for a new one from the app.';
+      var code = result.error.code || '';
+      if (code === 'same_password') {
+        msg.textContent = 'That is the same as your current password. Please choose a different one, or go back to the app and sign in with it.';
+      } else if (code === 'weak_password') {
+        msg.textContent = 'That password is too easy to guess. Please choose a stronger one (mix letters, numbers and symbols).';
+      } else if (code === 'session_expired' || code === 'session_not_found' || result.error.status === 401 || result.error.status === 403) {
+        msg.textContent = 'This link has expired. Please ask for a new one from the app.';
+      } else {
+        msg.textContent = 'Your password could not be changed (' + (result.error.message || 'unknown reason') + '). Please try again or ask for a new link from the app.';
+      }
       return;
     }
 
