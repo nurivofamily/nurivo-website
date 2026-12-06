@@ -45,6 +45,8 @@ input[type=text],input[type=email]{width:100%;font-size:17px;padding:12px 14px;b
 .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted);margin-top:14px}
 .consent input{margin-top:4px;width:18px;height:18px}
 #wl-msg{margin-top:12px;font-weight:700}
+.places{text-align:center;font-weight:800;color:var(--brand);font-size:18px;margin:-16px auto 24px}
+.places .count{font-size:24px}
 .ok{color:var(--brand-dark)}.err{color:#9B3A3A}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer}
@@ -77,7 +79,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 
 <section class="band" id="join"><div class="wrap">
   <h2>Join the founding families</h2>
-  <p class="sub">Be one of the first families to use NURIVO. We’ll email you when it’s ready, with a special founding-family offer.</p>
+  <p class="sub">The <strong>first 25 families</strong> on our list get NURIVO at <strong>half price for their first year</strong> – £4.99 a month for 12 months, or £44.99 for the year. Everyone you invite always joins free.</p>
+  <p class="places" id="places-left" hidden></p>
   <form id="waitlist" novalidate>
     <label for="wl-name">First name</label>
     <input id="wl-name" type="text" autocomplete="given-name" maxlength="60" required>
@@ -94,7 +97,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
   <details><summary>Who is NURIVO for?</summary><p>Any family where more than one adult helps raise a child – separated or blended families, children living across two homes, or families where grandparents and carers play a big part.</p></details>
   <details><summary>Do the people I invite have to pay?</summary><p>No. Everyone you invite joins free.</p></details>
   <details><summary>Is it an emergency service?</summary><p>No. In an emergency always call 999. NURIVO helps the right people have the right information.</p></details>
-  <details><summary>When will it be available?</summary><p>NURIVO is in testing now and coming soon to iPhone. Join the founding families to hear first.</p></details>
+  <details><summary>When will it be available?</summary><p>NURIVO is in testing now. We’re aiming to open to founding families on iPhone in early 2027, and everyone on the list hears first.</p></details>
+  <details><summary>How do the 25 founding places work?</summary><p>Places go in the order people join. When we open, each founding family gets a personal link by email, and their place is held for 72 hours. If it isn’t used in time, it passes to the next family on the list – so joining now still gives you a chance, even after the 25 places are taken.</p></details>
 </div></section>
 
 <footer><div class="wrap"><a href="/privacy">Privacy policy</a> · <a href="/support">Support</a> · Contact: <a href="mailto:hello@nurivofamily.com">hello@nurivofamily.com</a><br>© 2026 Brett Wallace. All rights reserved.</div></footer>

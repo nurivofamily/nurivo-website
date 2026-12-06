@@ -3,6 +3,7 @@
   if (!form) return;
   var msg = document.getElementById('wl-msg');
   var button = document.getElementById('wl-submit');
+  var placesEl = document.getElementById('places-left');
   var cfg = window.NURIVO_CONFIG;
   var client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -12,6 +13,25 @@
     msg.textContent = text;
     msg.className = ok ? 'ok' : 'err';
   }
+
+  // "X of 25 founding places left" (a number only – nobody's details).
+  async function showPlaces() {
+    if (!placesEl) return;
+    var r = await client.rpc('founding_places_left');
+    if (r.error || typeof r.data !== 'number') return;
+    placesEl.textContent = '';
+    if (r.data > 0) {
+      var c = document.createElement('span');
+      c.className = 'count';
+      c.textContent = String(r.data);
+      placesEl.appendChild(c);
+      placesEl.appendChild(document.createTextNode(' of 25 founding places left'));
+    } else {
+      placesEl.textContent = 'All 25 founding places are taken – join the list to be offered one if a place comes free.';
+    }
+    placesEl.hidden = false;
+  }
+  showPlaces();
 
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
@@ -29,6 +49,7 @@
     button.textContent = 'Join the founding families';
     if (result.error) return show(result.error.message || 'Something went wrong. Please try again.', false);
     form.reset();
-    show('Thank you, ' + name + '! You’re on the list – we’ll be in touch before launch.', true);
+    show('Thank you, ' + name + '! You’re on the list. Look out for an email from hello@nurivofamily.com within 10 minutes with your place number (check your junk folder too).', true);
+    setTimeout(showPlaces, 1500);
   });
 })();
