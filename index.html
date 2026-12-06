@@ -51,7 +51,12 @@ input[type=text],input[type=email]{width:100%;font-size:17px;padding:12px 14px;b
 .places .count{display:block;font-size:64px;line-height:1;color:#F5C451;text-shadow:0 0 18px rgba(245,196,81,.55)}
 @keyframes places-glow{0%,100%{box-shadow:0 0 0 0 rgba(245,196,81,.65);transform:scale(1)}50%{box-shadow:0 0 0 14px rgba(245,196,81,0);transform:scale(1.03)}}
 @keyframes places-dot{0%,100%{opacity:1}50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){.places,.places .live::before{animation:none}}
+.places-hero{margin:8px auto 6px;text-decoration:none}
+.arrows{display:flex;flex-direction:column;align-items:center;margin:4px auto 10px;height:58px}
+.arrows span{display:block;width:22px;height:22px;border-right:5px solid var(--brand);border-bottom:5px solid var(--brand);transform:rotate(45deg);margin-top:-8px;animation:arrow-drop 1.4s ease-in-out infinite}
+.arrows span:nth-child(2){animation-delay:.2s}.arrows span:nth-child(3){animation-delay:.4s}
+@keyframes arrow-drop{0%{opacity:0;transform:rotate(45deg) translate(-8px,-8px)}50%{opacity:1}100%{opacity:0;transform:rotate(45deg) translate(8px,8px)}}
+@media (prefers-reduced-motion:reduce){.places,.places .live::before,.arrows span{animation:none;opacity:1}}
 .ok{color:var(--brand-dark)}.err{color:#9B3A3A}
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer}
@@ -66,7 +71,9 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
   <div class="eyebrow">Coming soon to iPhone</div>
   <h1>One calm place for every home your child lives in</h1>
   <p class="lead">A new app for parents, step-parents, grandparents and carers – so every adult in a child’s life can work together calmly, whether the child lives in one home or two.</p>
-  <a class="btn" href="#join">Join the founding families</a>
+  <a class="places places-hero" href="#join" data-places hidden aria-label="See founding places and join"></a>
+  <div class="arrows" aria-hidden="true"><span></span><span></span><span></span></div>
+  <a class="btn" href="#join">Join the founding families – enter your details ↓</a>
   <div class="soon">Free for every family member you invite.</div>
   <div class="northstar"><div class="eyebrow">Our North Star</div><em>Protecting the wellbeing of children today to build stronger futures for generations to come.</em></div>
 </div>
@@ -85,7 +92,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 <section class="band" id="join"><div class="wrap">
   <h2>Join the founding families</h2>
   <p class="sub">The <strong>first 25 families</strong> on our list get NURIVO at <strong>half price for their first year</strong> – £4.99 a month for 12 months, or £44.99 for the year. Everyone you invite always joins free.</p>
-  <p class="places" id="places-left" hidden></p>
+  <p class="places" id="places-left" data-places hidden></p>
   <form id="waitlist" novalidate>
     <label for="wl-name">First name</label>
     <input id="wl-name" type="text" autocomplete="given-name" maxlength="60" required>

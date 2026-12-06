@@ -3,7 +3,7 @@
   if (!form) return;
   var msg = document.getElementById('wl-msg');
   var button = document.getElementById('wl-submit');
-  var placesEl = document.getElementById('places-left');
+  var placesEls = document.querySelectorAll('[data-places]');
   var cfg = window.NURIVO_CONFIG;
   var client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
@@ -16,24 +16,26 @@
 
   // "X of 25 founding places left" (a number only – nobody's details).
   async function showPlaces() {
-    if (!placesEl) return;
+    if (!placesEls.length) return;
     var r = await client.rpc('founding_places_left');
     if (r.error || typeof r.data !== 'number') return;
-    placesEl.textContent = '';
-    if (r.data > 0) {
-      var live = document.createElement('span');
-      live.className = 'live';
-      live.textContent = 'Live';
-      var c = document.createElement('span');
-      c.className = 'count';
-      c.textContent = String(r.data);
-      placesEl.appendChild(live);
-      placesEl.appendChild(c);
-      placesEl.appendChild(document.createTextNode(' of 25 founding places left'));
-    } else {
-      placesEl.textContent = 'All 25 founding places are taken – join the list to be offered one if a place comes free.';
-    }
-    placesEl.hidden = false;
+    placesEls.forEach(function (el) {
+      el.textContent = '';
+      if (r.data > 0) {
+        var live = document.createElement('span');
+        live.className = 'live';
+        live.textContent = 'Live';
+        var c = document.createElement('span');
+        c.className = 'count';
+        c.textContent = String(r.data);
+        el.appendChild(live);
+        el.appendChild(c);
+        el.appendChild(document.createTextNode(' of 25 founding places left'));
+      } else {
+        el.textContent = 'All 25 founding places are taken – join the list to be offered one if a place comes free.';
+      }
+      el.hidden = false;
+    });
   }
   showPlaces();
 
