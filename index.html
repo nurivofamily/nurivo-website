@@ -51,9 +51,12 @@ input[type=text],input[type=email]{width:100%;font-size:17px;padding:12px 14px;b
 .places .count{display:block;font-size:64px;line-height:1;color:#F5C451;text-shadow:0 0 18px rgba(245,196,81,.55)}
 @keyframes places-glow{0%,100%{box-shadow:0 0 0 0 rgba(245,196,81,.65);transform:scale(1)}50%{box-shadow:0 0 0 14px rgba(245,196,81,0);transform:scale(1.03)}}
 @keyframes places-dot{0%,100%{opacity:1}50%{opacity:.25}}
-.places-hero{margin:8px auto 6px;text-decoration:none}
-.arrows{display:flex;flex-direction:column;align-items:center;margin:4px auto 10px;height:58px}
-.arrows span{display:block;width:22px;height:22px;border-right:5px solid var(--brand);border-bottom:5px solid var(--brand);transform:rotate(45deg);margin-top:-8px;animation:arrow-drop 1.4s ease-in-out infinite}
+[hidden]{display:none!important}
+.places-hero{width:min(calc(100% - 32px),600px);margin:12px auto 8px;padding:32px 24px;font-size:30px;border-width:4px;border-radius:28px;text-decoration:none}
+.places-hero .live{font-size:16px;margin-bottom:8px}
+.places-hero .count{font-size:120px;margin-bottom:6px}
+.arrows{display:flex;flex-direction:column;align-items:center;margin:10px auto 18px;height:110px}
+.arrows span{display:block;width:44px;height:44px;border-right:10px solid #F5C451;border-bottom:10px solid #F5C451;transform:rotate(45deg);margin-top:-14px;animation:arrow-drop 1.4s ease-in-out infinite}
 .arrows span:nth-child(2){animation-delay:.2s}.arrows span:nth-child(3){animation-delay:.4s}
 @keyframes arrow-drop{0%{opacity:0;transform:rotate(45deg) translate(-8px,-8px)}50%{opacity:1}100%{opacity:0;transform:rotate(45deg) translate(8px,8px)}}
 @media (prefers-reduced-motion:reduce){.places,.places .live::before,.arrows span{animation:none;opacity:1}}
@@ -116,5 +119,5 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 <footer><div class="wrap"><a href="/privacy">Privacy policy</a> · <a href="/support">Support</a> · Contact: <a href="mailto:hello@nurivofamily.com">hello@nurivofamily.com</a><br>© 2026 Brett Wallace. All rights reserved.</div></footer>
 <script src="/assets/supabase-2.110.8.js"></script>
 <script src="/assets/config.js"></script>
-<script src="/assets/waitlist.js"></script>
+<script src="/assets/waitlist.js?v=20261206c"></script>
 </body></html>
