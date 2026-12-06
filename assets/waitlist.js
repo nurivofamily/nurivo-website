@@ -21,9 +21,13 @@
     if (r.error || typeof r.data !== 'number') return;
     placesEl.textContent = '';
     if (r.data > 0) {
+      var live = document.createElement('span');
+      live.className = 'live';
+      live.textContent = 'Live';
       var c = document.createElement('span');
       c.className = 'count';
       c.textContent = String(r.data);
+      placesEl.appendChild(live);
       placesEl.appendChild(c);
       placesEl.appendChild(document.createTextNode(' of 25 founding places left'));
     } else {
