@@ -65,7 +65,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:
 summary{font-weight:700;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
 @media (max-width:600px){h1{font-size:32px}.lead{font-size:18px}h2{font-size:25px}}
-.ask-fab{position:fixed;right:18px;bottom:18px;z-index:5;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:16px;box-shadow:0 8px 24px rgba(22,58,55,.25);cursor:pointer;font-family:inherit}
+.ask-fab{position:fixed;right:18px;bottom:18px;z-index:5;background:var(--brand);color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;font-size:16px;box-shadow:0 8px 24px rgba(22,58,55,.35);border:3px solid #fff;cursor:pointer;font-family:inherit}
 .ask-fab:hover{background:var(--brand-dark)}
 #ask-panel{position:fixed;right:18px;bottom:18px;z-index:6;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 100px));background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 48px rgba(22,58,55,.28);display:flex;flex-direction:column;overflow:hidden}
 #ask-panel[hidden]{display:none}
@@ -138,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 </div></section>
 
 <footer><div class="wrap"><a href="/privacy">Privacy policy</a> · <a href="/support">Support</a> · Contact: <a href="mailto:hello@nurivofamily.com">hello@nurivofamily.com</a><br>© 2026 Nurivo Family Resources Ltd. Registered in England and Wales, company number 17621342. Registered office: 82a James Carter Road, Mildenhall, IP28 7DE.</div></footer>
-<button class="ask-fab" id="ask-fab" data-ask-open type="button" aria-haspopup="dialog">💬 Ask me anything</button>
+<button class="ask-fab" id="ask-fab" data-ask-open type="button" aria-haspopup="dialog">💬 Ask me anything about NURIVO app</button>
 <div id="ask-panel" role="dialog" aria-modal="false" aria-labelledby="ask-title" hidden>
   <div class="ask-head"><div><strong id="ask-title">Ask me anything about NURIVO</strong><small>Instant answers about the app</small></div><button id="ask-close" type="button" aria-label="Close">×</button></div>
   <div id="ask-log" aria-live="polite"></div>
@@ -149,5 +149,5 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 <script src="/assets/supabase-2.110.8.js"></script>
 <script src="/assets/config.js"></script>
 <script src="/assets/waitlist.js?v=20261206c"></script>
-<script src="/assets/ask.js?v=20261216"></script>
+<script src="/assets/ask.js?v=20261216b"></script>
 </body></html>

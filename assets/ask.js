@@ -16,7 +16,7 @@
   // k = words that point to this answer (word starts are enough: "grand" matches grandma, grandparents).
   var A = [
     { k: 'what nurivo about app explain does do purpose idea', a: 'NURIVO is a UK app that helps all the adults in a child’s life – parents, step-parents, grandparents and carers – work together calmly, whether the child lives in one home or two. Important information about each child is kept in one secure place, and messages stay clear and calm, so children never have to carry messages between homes.' },
-    { k: 'who for separated divorced blended step family families suitable right', a: 'NURIVO is for any family where more than one adult helps raise a child – separated or blended families, children living across two homes, children with different parents, and families where grandparents and carers play a big part.' },
+    { k: 'who for users join joining separated divorced blended step family families suitable right me single parent parents coparent coparenting co-parenting', a: 'NURIVO is for any family where more than one adult helps raise a child – separated or blended families, children living across two homes, children with different parents, and families where grandparents and carers play a big part.' },
     { k: 'cost price much pay paying subscription fee monthly month year yearly annual expensive £ pounds', a: 'One subscription covers the whole family: £9.99 a month or £89.99 a year (the yearly plan saves about 25%). There’s a 14-day free trial, and everyone you invite joins free. The first 25 founding families get half price for their first year.' },
     { k: 'free trial try before', a: 'Yes – there’s a 14-day free trial. Nothing is paid until the trial ends, and you get a reminder 2 days before. Everyone you invite always joins free.' },
     { k: 'invite invited join free grand nan nanny grandad grandma granny grandparents aunt uncle carer childminder other parent ex partner dad mum mother father step', a: 'Anyone you invite joins free – the other parent, step-parents, grandparents, aunts and uncles, or a childminder. You choose which children each person is linked to and what they can see.' },
@@ -52,7 +52,7 @@
     { k: 'hi hello hey morning evening thanks thank cheers', a: 'Hello! 👋 Ask me anything about NURIVO – prices, features, privacy or when it launches.' },
   ];
 
-  var STOP = 'a an the is are am i me my we our you your it its to of in on for and or can do does how what when where who why will with be this that there have has if at as so just about nurivo app'.split(' ');
+  var STOP = 'a an the is are am i me my we our you your it its to of in on for and or can do does how what when where why will with be this that there have has if at as so just about nurivo app'.split(' ');
   function words(t) {
     return t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9£ ]+/g, ' ').split(/\s+/)
       .filter(function (w) { return w && STOP.indexOf(w) < 0; });
