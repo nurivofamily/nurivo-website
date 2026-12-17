@@ -104,5 +104,7 @@
     add('me', q);
     setTimeout(function () { add('bot', answer(q)); }, 250);
   });
+  if (location.hash === '#ask') open();
+  window.addEventListener('hashchange', function () { if (location.hash === '#ask') open(); });
   window.__nurivoAnswer = answer; // used by our own tests only
 })();
