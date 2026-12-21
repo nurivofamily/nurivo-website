@@ -44,13 +44,16 @@
     var name = document.getElementById('wl-name').value.trim();
     var email = document.getElementById('wl-email').value.trim();
     var consent = document.getElementById('wl-consent').checked;
+    var phoneEl = form.querySelector('input[name="wl-phone"]:checked');
+    var phone = phoneEl ? phoneEl.value : '';
     if (!name) return show('Please enter your first name.', false);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return show('Please enter a valid email address.', false);
+    if (!phone) return show('Please choose iPhone or Android.', false);
     if (!consent) return show('Please tick the box so we can email you.', false);
 
     button.disabled = true;
     button.textContent = 'Joining…';
-    var result = await client.rpc('join_founding_families', { p_first_name: name, p_email: email, p_consent: true });
+    var result = await client.rpc('join_founding_families', { p_first_name: name, p_email: email, p_consent: true, p_phone_type: phone });
     button.disabled = false;
     button.textContent = 'Join the founding families';
     if (result.error) return show(result.error.message || 'Something went wrong. Please try again.', false);

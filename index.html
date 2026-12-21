@@ -3,7 +3,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://eumwuoiryrqinyfrzsuv.supabase.co; img-src 'self' data:; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <title>NURIVO – one calm place for every home your child lives in</title>
-<meta name="description" content="NURIVO helps parents, step-parents and grandparents share what matters about a child – health, school, care and calm communication – across every home. Coming soon to iPhone.">
+<meta name="description" content="NURIVO helps parents, step-parents and grandparents share what matters about a child – health, school, care and calm communication – across every home. Coming soon to iPhone and Android.">
 <style>
 :root{--brand:#2A7F62;--brand-dark:#226851;--ink:#163A37;--muted:#5C7470;--bg:#F7FAF9;--line:#D7E4E1;--soft:#E8F6F0}
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
@@ -44,6 +44,12 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 input[type=text],input[type=email]{width:100%;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted);margin-top:14px}
 .consent input{margin-top:4px;width:18px;height:18px}
+.phone-choice{border:0;padding:0;margin:12px 0 0}
+.phone-choice legend{font-weight:700;margin-bottom:6px;padding:0}
+.phone-choice .opts{display:flex;gap:10px}
+.phone-choice label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700;cursor:pointer}
+.phone-choice input{width:18px;height:18px;margin:0}
+.phone-choice label:has(input:checked){border-color:var(--brand);background:#fff;box-shadow:0 0 0 2px var(--brand) inset}
 #wl-msg{margin-top:12px;font-weight:700}
 .places{display:block;width:fit-content;max-width:100%;margin:-8px auto 28px;padding:18px 28px;text-align:center;font-weight:900;font-size:22px;line-height:1.25;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-dark));border:3px solid #F5C451;border-radius:20px;box-shadow:0 0 0 0 rgba(245,196,81,.7);animation:places-glow 1.6s ease-in-out infinite}
 .places .live{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#FFE7A3;margin-bottom:4px}
@@ -95,7 +101,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 
 <div class="wrap hero">
   <img src="/assets/brand/nurivo-logo.svg" alt="NURIVO logo" width="168" height="168" style="border-radius:24px;display:block;margin:0 auto 20px">
-  <div class="eyebrow">Coming soon to iPhone</div>
+  <div class="eyebrow">Coming soon to iPhone and Android</div>
   <h1>One calm place for every home your child lives in</h1>
   <p class="lead">A new app for parents, step-parents, grandparents and carers – so every adult in a child’s life can work together calmly, whether the child lives in one home or two.</p>
   <a class="places places-hero" href="#join" data-places hidden aria-label="See founding places and join"></a>
@@ -126,6 +132,13 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
     <input id="wl-name" type="text" autocomplete="given-name" maxlength="60" required>
     <label for="wl-email">Email address</label>
     <input id="wl-email" type="email" autocomplete="email" maxlength="200" required>
+    <fieldset class="phone-choice">
+      <legend>Which phone do you use?</legend>
+      <div class="opts">
+        <label><input type="radio" name="wl-phone" value="iphone"> iPhone</label>
+        <label><input type="radio" name="wl-phone" value="android"> Android</label>
+      </div>
+    </fieldset>
     <label class="consent"><input id="wl-consent" type="checkbox"> <span>I’d like NURIVO to email me about the launch and the founding-family offer. I can ask to be removed at any time. See the <a href="/privacy">privacy policy</a>.</span></label>
     <button class="btn" id="wl-submit" type="submit" style="width:100%;margin-top:16px">Join the founding families</button>
     <div id="wl-msg" role="status" aria-live="polite"></div>
@@ -137,7 +150,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
   <details><summary>Who is NURIVO for?</summary><p>Any family where more than one adult helps raise a child – separated or blended families, children living across two homes, or families where grandparents and carers play a big part.</p></details>
   <details><summary>Do the people I invite have to pay?</summary><p>No. Everyone you invite joins free.</p></details>
   <details><summary>Is it an emergency service?</summary><p>No. In an emergency always call 999. NURIVO helps the right people have the right information.</p></details>
-  <details><summary>When will it be available?</summary><p>NURIVO is in testing now. We’re aiming to open to founding families on iPhone in early 2027, and everyone on the list hears first.</p></details>
+  <details><summary>When will it be available?</summary><p>NURIVO is in testing now. We’re aiming to open to founding families on iPhone in early 2027, with Android following soon after. Everyone on the list hears first.</p></details>
   <details><summary>How do the 25 founding places work?</summary><p>Places go in the order people join. When we open, each founding family gets a personal link by email, and their place is held for 72 hours. If it isn’t used in time, it passes to the next family on the list – so joining now still gives you a chance, even after the 25 places are taken.</p></details>
   <div class="ask-inline"><strong>Got another question?</strong><br><a href="#" data-ask-open>💬 Ask me anything about NURIVO</a></div>
 </div></section>
@@ -153,6 +166,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);f
 </div>
 <script src="/assets/supabase-2.110.8.js"></script>
 <script src="/assets/config.js"></script>
-<script src="/assets/waitlist.js?v=20261206c"></script>
-<script src="/assets/ask.js?v=20261217"></script>
+<script src="/assets/waitlist.js?v=20261221a"></script>
+<script src="/assets/ask.js?v=20261221a"></script>
 </body></html>
